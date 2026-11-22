@@ -1,39 +1,77 @@
+"use client";
+
 import { redirect } from "next/navigation";
-import collection from "../../collection.config.js";
 import MyEntriesList from "../../components/MyEntriesList";
 import PageIntro from "../../components/PageIntro";
 import PageShell from "../../components/PageShell";
-import { createClient } from "../../lib/supabase/server";
+import { createClient } from "../../lib/supabase/client";
+import { useLanguage } from "../../lib/language-context";
+import { useEffect, useState } from "react";
 import "../../components/dashboard.css";
 
-export default async function MyEntriesPage() {
-  const supabase = await createClient();
-  const { data: authData } = await supabase.auth.getUser();
-  const user = authData?.user;
+export default function MyEntriesPage() {
+  const { t } = useLanguage();
+  const [entries, setEntries] = useState([]);
+  const [error, setError] = useState(null);
+  const [loading, setLoading] = useState(true);
 
-  if (!user) redirect("/login");
+  useEffect(() => {
+    async function loadData() {
+      const supabase = createClient();
+      const { data: authData } = await supabase.auth.getUser();
+      const currentUser = authData?.user;
 
-  // Owner-only query, newest first.
-  const { data: entries, error } = await supabase
-    .from("entries")
-    .select("id, title, khmer_name, description, photo_url, status, created_at")
-    .eq("owner", user.id)
-    .order("created_at", { ascending: false });
+      if (!currentUser) {
+        redirect("/login");
+        return;
+      }
 
-  if (error) console.error("Error fetching user entries:", error);
+      // currentUser is used for redirect if not logged in
+
+      try {
+        const { data: entriesData, error: entriesError } = await supabase
+          .from("entries")
+          .select("id, title, khmer_name, description, photo_url, status, created_at")
+          .eq("owner", currentUser.id)
+          .order("created_at", { ascending: false });
+
+        if (entriesError) {
+          console.error("Error fetching user entries:", entriesError);
+          setError(entriesError.message);
+        } else {
+          setEntries(entriesData || []);
+        }
+      } catch (err) {
+        console.error("Error loading entries:", err);
+        setError("Failed to load entries");
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    loadData();
+  }, []);
+
+  if (loading) {
+    return (
+      <PageShell>
+        <div className="container">
+          <p>{t("common.loading")}</p>
+        </div>
+      </PageShell>
+    );
+  }
 
   return (
     <PageShell>
-      <PageIntro title="ធាតុរបស់ខ្ញុំ">
-        មើល និងតាមដានស្ថានភាពនៃការចូលរួមចំណែករបស់អ្នកទៅក្នុង {collection.name}.
-      </PageIntro>
+      <PageIntro titleKey="pageIntro.myEntriesTitle" childrenKey="pageIntro.myEntriesLead" />
       <div className="container dash">
         {error && (
           <p role="alert" className="notice notice-error queue-note">
-            យើងមិនអាចផ្ទុកធាតុរបស់អ្នកបានទេ។ សូមផ្ទុកទំព័រឡើងវិញដើម្បីព្យាយាមម្តងទៀត។
+            {t("dashboard.loadError")}
           </p>
         )}
-        <MyEntriesList entries={entries || []} />
+        <MyEntriesList entries={entries} />
       </div>
     </PageShell>
   );

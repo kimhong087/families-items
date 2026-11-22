@@ -14,10 +14,10 @@ export default async function ContributePage() {
 
   return (
     <FormPage
-      title="ចូលរួមចំណែកធាតុ"
-      lead="ចែករំលែកវត្ថុ រូបថត ឬរឿងរ៉ាវដែលមានសារៈសំខាន់ពីប្រវត្តិរបស់គ្រួសារអ្នក។"
+      titleKey="formPage.contributeTitle"
+      leadKey="formPage.contributeLead"
       backHref="/"
-      backLabel="ត្រឡប់ទៅបណ្ណាល័យ"
+      backLabelKey="formPage.backToArchive"
     >
       {user ? (
         <ContributeForm />
