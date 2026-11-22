@@ -31,10 +31,10 @@ export default async function EditEntryPage({ params }) {
 
   return (
     <FormPage
-      title="Edit Entry"
-      lead={`Editing: ${entry.title}`}
+      title="កែសម្រួលធាតុ"
+      lead={`កំពុងកែសម្រួល: ${entry.title}`}
       backHref={`/entries/${entry.id}`}
-      backLabel="Back to the entry"
+      backLabel="ត្រឡប់ទៅធាតុ"
     >
       <ContributeForm
         mode="edit"

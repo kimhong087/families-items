@@ -8,6 +8,7 @@ import MetaRow from "../../../components/MetaRow";
 import PageShell from "../../../components/PageShell";
 import StatusBadge from "../../../components/StatusBadge";
 import { formatDate } from "../../../lib/formatDate";
+import { translateDescription } from "../../../lib/translateDescription";
 import { createClient } from "../../../lib/supabase/server";
 import "../../../components/detail.css";
 
@@ -40,12 +41,15 @@ export default async function EntryPage({ params }) {
   // actually stops other users from changing or deleting this row.
   const isOwner = Boolean(user && user.id === entry.owner);
 
+  // Translate description to Khmer (default language)
+  const translatedDescription = translateDescription(entry.description);
+
   return (
     <PageShell>
       <article className="detail">
         <LotusSpray className="detail-lotus" />
         <div className="container">
-          <Link href="/" className="back-link">← Back to archive</Link>
+          <Link href="/" className="back-link">← ត្រឡប់ទៅបណ្ណាល័យ</Link>
 
           <div className="detail-grid">
             <div className="detail-photo">
@@ -71,34 +75,34 @@ export default async function EntryPage({ params }) {
             </div>
 
             <div>
-              <h1 className="detail-title">{entry.title}</h1>
-              <p className="detail-khmer">{entry.khmer_name}</p>
+              {entry.khmer_name && <h1 className="detail-title detail-title-khmer">{entry.khmer_name}</h1>}
+              <h2 className="detail-title detail-title-english">{entry.title}</h2>
               {entry.status !== "published" && (
                 <div className="detail-status"><StatusBadge status={entry.status} /></div>
               )}
 
               <div className="meta-list">
-                <MetaRow label="Contributed by" icon={<><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" /></>}>
+                <MetaRow label="អ្នកចូលរួមចំណែក" icon={<><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" /></>}>
                   {entry.contributor}
                 </MetaRow>
-                <MetaRow label="Place of origin" icon={<><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11Z" /><circle cx="12" cy="10" r="2.5" /></>}>
+                <MetaRow label="ទីកន្លែងដើម" icon={<><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11Z" /><circle cx="12" cy="10" r="2.5" /></>}>
                   {entry.place}
                 </MetaRow>
                 {entry.created_at && (
-                  <MetaRow label="Date added" icon={<><rect x="4" y="5" width="16" height="16" rx="2" /><path d="M4 10h16M9 3v4M15 3v4" /></>}>
+                  <MetaRow label="កាលបរិច្ឆេទបានបន្ថែម" icon={<><rect x="4" y="5" width="16" height="16" rx="2" /><path d="M4 10h16M9 3v4M15 3v4" /></>}>
                     {formatDate(entry.created_at, true)}
                   </MetaRow>
                 )}
-                <MetaRow label="Source" icon={<><path d="M5 4h10a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4Z" /><path d="M9 9h6M9 13h6" /></>}>
+                <MetaRow label="ប្រភព" icon={<><path d="M5 4h10a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4Z" /><path d="M9 9h6M9 13h6" /></>}>
                   {collection.source}
                 </MetaRow>
               </div>
 
-              <p className="detail-story">{entry.description}</p>
+              <p className="detail-story">{translatedDescription}</p>
 
               {isOwner && (
                 <div className="detail-actions">
-                  <Link href={`/entries/${entry.id}/edit`} className="btn btn-primary">Edit</Link>
+                  <Link href={`/entries/${entry.id}/edit`} className="btn btn-primary">កែសម្រួល</Link>
                   <DeleteEntryButton entryId={entry.id} />
                 </div>
               )}
@@ -106,7 +110,7 @@ export default async function EntryPage({ params }) {
           </div>
 
           <div className="detail-quote">
-            <p>“Small objects can hold big memories.”</p>
+            <p>“វត្ថុតូចៗអាចទ្រទ្រង់ការចងចាំដ៏ធំធេង។”</p>
             <hr />
           </div>
         </div>

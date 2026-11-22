@@ -4,6 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { LotusMark } from "./Lotus";
+import { useLanguage } from "../lib/language-context";
+import { translateDescription } from "../lib/translateDescription";
 import "./home.css";
 
 // One archive card; the whole card links to /entries/[id]. Every photo is
@@ -11,6 +13,9 @@ import "./home.css";
 export default function EntryCard({ id, title, khmerName, description, place, image }) {
   const [broken, setBroken] = useState(false);
   const trimmedImage = image ? image.trim() : null;
+  const { language } = useLanguage();
+  
+  const translatedDescription = translateDescription(description, language);
 
   return (
     <Link href={`/entries/${id}`} className="entry-card-link">
@@ -41,9 +46,9 @@ export default function EntryCard({ id, title, khmerName, description, place, im
           )}
         </div>
         <div className="entry-body">
-          <h3 className="entry-title">{title}</h3>
-          {khmerName && <p className="entry-khmer">{khmerName}</p>}
-          <p className="entry-desc">{description}</p>
+          {khmerName && <h3 className="entry-title entry-title-khmer">{khmerName}</h3>}
+          <h4 className="entry-title entry-title-english">{title}</h4>
+          <p className="entry-desc">{translatedDescription}</p>
           {place && (
             <p className="entry-place">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

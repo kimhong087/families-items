@@ -39,12 +39,20 @@
   max-height: 560px;
   object-fit: contain;
 }
-.detail-title { font-size: clamp(32px, 4.4vw, 46px); }
-.detail-khmer {
-  margin: 8px 0 0;
+.detail-title { font-size: clamp(32px, 4.4vw, 46px); margin: 0; }
+.detail-title-khmer {
   font-family: var(--font-khmer);
+  font-size: clamp(32px, 4.4vw, 46px);
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.3;
+}
+.detail-title-english {
+  margin-top: 8px;
   font-size: 22px;
+  font-weight: 400;
   color: var(--gold-ink);
+  line-height: 1.4;
 }
 .detail-status { margin-top: 14px; }
 .meta-list {

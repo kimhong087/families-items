@@ -14,17 +14,17 @@ export default async function ContributePage() {
 
   return (
     <FormPage
-      title="Contribute an Entry"
-      lead="Share a meaningful object, photo, or story from your family's history."
+      title="ចូលរួមចំណែកធាតុ"
+      lead="ចែករំលែកវត្ថុ រូបថត ឬរឿងរ៉ាវដែលមានសារៈសំខាន់ពីប្រវត្តិរបស់គ្រួសារអ្នក។"
       backHref="/"
-      backLabel="Back to archive"
+      backLabel="ត្រឡប់ទៅបណ្ណាល័យ"
     >
       {user ? (
         <ContributeForm />
       ) : (
         <div className="notice notice-info">
-          <p style={{ margin: "0 0 10px" }}>You need to log in to contribute an entry.</p>
-          <Link href="/login" className="btn btn-primary btn-sm">Log in</Link>
+          <p style={{ margin: "0 0 10px" }}>អ្នកត្រូវការចូលប្រើដើម្បីចូលរួមចំណែកធាតុ។</p>
+          <Link href="/login" className="btn btn-primary btn-sm">ចូលប្រើ</Link>
         </div>
       )}
     </FormPage>

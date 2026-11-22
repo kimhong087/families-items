@@ -42,7 +42,7 @@ export default function ReviewQueue({ initialEntries, loadError }) {
     <>
       {loadError && (
         <p role="alert" className="notice notice-error queue-note">
-          We couldn&apos;t load the pending entries. Please refresh the page to try again.
+          យើងមិនអាចផ្ទុកការពិនិត្យរង់ចាំបានទេ។ សូមផ្ទុកទំព័រឡើងវិញដើម្បីព្យាយាមម្តងទៀត។
         </p>
       )}
       <div className="queue-banner">
@@ -51,9 +51,9 @@ export default function ReviewQueue({ initialEntries, loadError }) {
         </svg>
         <div>
           <strong>
-            {entries.length} {entries.length === 1 ? "entry" : "entries"} waiting for review
+            {entries.length} {entries.length === 1 ? "ធាតុ" : "ធាតុ"} កំពុងរង់ចាំការពិនិត្យ
           </strong>
-          <span>Oldest submissions appear first.</span>
+          <span>ការដាក់ស្នើចាស់ៗលេចឡើងជាមុន។</span>
         </div>
       </div>
       <div aria-live="polite">
@@ -64,8 +64,8 @@ export default function ReviewQueue({ initialEntries, loadError }) {
         )}
       </div>
       {entries.length === 0 && !loadError ? (
-        <EmptyState title="The queue is clear">
-          Every contribution has been reviewed. New submissions will appear here as they arrive.
+        <EmptyState title="ជួរមានភាពទទេ">
+          ការចូលរួមចំណែកទាំងអស់ត្រូវបានពិនិត្យ។ ការដាក់ស្នើថ្មីៗនឹងលេចឡើងនៅទីនេះនៅពេលពួកគេមកដល់។
         </EmptyState>
       ) : (
         <div className="dash-list">

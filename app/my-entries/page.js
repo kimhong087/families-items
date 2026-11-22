@@ -24,13 +24,13 @@ export default async function MyEntriesPage() {
 
   return (
     <PageShell>
-      <PageIntro title="My Entries">
-        View and track the status of your contributions to {collection.name}.
+      <PageIntro title="ធាតុរបស់ខ្ញុំ">
+        មើល និងតាមដានស្ថានភាពនៃការចូលរួមចំណែករបស់អ្នកទៅក្នុង {collection.name}.
       </PageIntro>
       <div className="container dash">
         {error && (
           <p role="alert" className="notice notice-error queue-note">
-            We couldn&apos;t load your entries. Please refresh the page to try again.
+            យើងមិនអាចផ្ទុកធាតុរបស់អ្នកបានទេ។ សូមផ្ទុកទំព័រឡើងវិញដើម្បីព្យាយាមម្តងទៀត។
           </p>
         )}
         <MyEntriesList entries={entries || []} />

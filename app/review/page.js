@@ -35,17 +35,17 @@ export default async function ReviewPage() {
 
   return (
     <PageShell>
-      <PageIntro title="Pending Entries">
-        Review new contributions from the community, oldest first.
+      <PageIntro title="ការពិនិត្យរង់ចាំ">
+        ពិនិត្យការចូលរួមចំណែកថ្មីៗពីសហគមន៍ ចាស់ជាងមុន។
       </PageIntro>
       <div className="container dash">
         {isReviewer ? (
           <ReviewQueue initialEntries={entries} loadError={loadError} />
         ) : (
-          <EmptyState title="Reviewers only">
+          <EmptyState title="អ្នកពិនិត្យតែប៉ុណ្ណោះ">
             {reviewerError
-              ? "We couldn't check your reviewer permission. Please try again."
-              : "This page is for archive reviewers. If you think you should have access, contact the curator."}
+              ? "យើងមិនអាចពិនិត្យសិទ្ធិអ្នកពិនិត្យរបស់អ្នកបានទេ។ សូមព្យាយាមម្តងទៀត។"
+              : "ទំព័រនេះសម្រាប់អ្នកពិនិត្យបណ្ណាល័យ។ ប្រសិនបើអ្នកគិតថាអ្នកគួរតែមានសិទ្ធិចូលប្រើ សូមទាក់ទងអ្នករៀបចំ។"}
           </EmptyState>
         )}
       </div>

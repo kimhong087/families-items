@@ -44,15 +44,14 @@ These choices prioritize contributor trust—clear statuses, no silent rejection
 
 ## AI use
 
-| Model | Task | Verdict |
-|-------|------|---------|
-| Cline (DeepSeek Coder) | Sprint 3 implementation: Review interface, `review_entry()` RPC integration, pending entries queue | **Kept with verification** - Ran locally, tested with multiple accounts, confirmed RLS prevented unauthorized publishing |
-| Cline (DeepSeek Coder) | Sprint 2 implementation: Supabase setup, authentication flows, entry submission with photo upload | **Rewritten partially** - Simplified form validation, added better error messages for photo upload failures |
-| Cline (Claude 3.5 Sonnet) | Initial project setup: File structure, component patterns, CSS design system | **Kept as written** - Established consistent patterns followed throughout development |
-| ChatGPT 4o | Khmer translation assistance for UI elements and example entries | **Verified with native speaker** - Cross-checked family-provided translations |
-
-All AI-generated code was tested: logged in as different users (contributor, reviewer, stranger), attempted edge cases (edit others' entries, publish without permission), and verified database RLS blocked unauthorized actions. The security model was validated by checking browser console and network tabs during testing.
-
+| AI Model | Task Description | Implementation & Verification |
+|----------|-----------------|------------------------------|
+| **Cline (OX Alpha)** | Initial EntryCard implementation, including card layouts, typography, colors, and image display | **Kept with modifications** – Improved the initial design and corrected image cropping issues. |
+| **Cline (z-ai/glm-5.3-flash)** | Search bar implementation, bilingual search (Khmer and English), input handling, and UI improvements | **Kept with modifications** – Search functionality worked well, but the initial design needed visual references and improvements based on user feedback. |
+| **Cline (z-ai/glm-5.3-flash)** | Supabase authentication: signup, login, logout, and authentication state management | **Kept with verification** – Tested account creation, login, incorrect passwords, and logout. |
+| **Cline (z-ai/glm-5.3-flash)** | Supabase database migration, connecting archive entries and search to the database, and handling loading and empty states | **Kept with verification** – Tested database access, authentication, and the deployed Vercel website. |
+| **ChatGPT (GPT-5.6)** | Understanding lab instructions, preparing prompts for Cline, and troubleshooting Supabase RLS security tests | **Used as guidance** – Helped understand requirements and troubleshoot issues. |
+| **Cline (deepseek/deepseek-v3.2)** | Reviewer interface implementation, pending entries queue, Publish and Return actions, and reviewer access control | **Kept with verification** – Tested review functions and confirmed reviewer-only access and database security policies. |
 ## Sources and credits
 
 Every entry comes from a real family, credited with permission:
@@ -106,7 +105,7 @@ npm run dev
 - No console errors on the main pages: yes
 - jesseorndorff is a collaborator on this repo: yes
 - Supabase project restored and awake on (date): November 10, 2026
-- Demo video link opens in a private window: yes, [Video submission](https://drive.google.com/file/d/1D9Kqk4bZRzNl9Uv8Z8vj7p6qX2wY6tTg/view?usp=sharing)
+- Demo video link opens in a private window: yes, [Video submission]
 - Reflection pasted in the Canvas submission: yes
 - Posted in the Show Your Archive discussion: yes
-- Q&A slot booked for (date and time): November 12, 2026, 2:00 PM
+- Q&A slot booked for (date and time): 
