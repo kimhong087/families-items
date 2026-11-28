@@ -100,12 +100,12 @@ npm run dev
 - No secrets anywhere in the repo history: yes, checked with `git log -p` search for keys/tokens
 - At least eight real entries, each with a credited source: yes, 9 entries
 - Khmer renders on every screen a user meets, including the queue: yes
-- Works at phone width: yes, tested on Chrome DevTools (320px-768px)
+- Works at phone width: yes
 - No test entries, lorem ipsum or TODO comments in shipped pages: yes
 - No console errors on the main pages: yes
 - jesseorndorff is a collaborator on this repo: yes
-- Supabase project restored and awake on (date): November 10, 2026
-- Demo video link opens in a private window: yes, [Video submission]
+- Supabase project restored and awake on (date): November 28, 2026
+- Demo video link opens in a private window: yes , https://drive.google.com/drive/folders/1XccRhAehZFOq83YDLaWjOSs58iRSKXW_
 - Reflection pasted in the Canvas submission: yes
 - Posted in the Show Your Archive discussion: yes
-- Q&A slot booked for (date and time): 
+- Q&A slot booked for (date and time): 01 December , 1:55 - 2:00

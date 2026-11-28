@@ -5,12 +5,14 @@ import { createClient } from "../lib/supabase/client";
 import { reviewEntry } from "../lib/reviewEntry";
 import EmptyState from "./EmptyState";
 import ReviewCard from "./ReviewCard";
+import { useLanguage } from "../lib/language-context";
 import "./dashboard.css";
 
 // Pending entries (already fetched oldest-first by the reviewer-only page).
 // An entry leaves the queue only after review_entry returns true. Errors stay
 // on screen and the entry stays in the queue.
 export default function ReviewQueue({ initialEntries, loadError }) {
+  const { t } = useLanguage();
   const [entries, setEntries] = useState(initialEntries);
   const [busy, setBusy] = useState({}); // id -> "published" | "returned"
   const [leaving, setLeaving] = useState({});
@@ -30,10 +32,10 @@ export default function ReviewQueue({ initialEntries, loadError }) {
     });
 
     if (!result.ok) {
-      setMessage({ type: "error", text: `“${entry.title}”: ${result.message}` });
+      setMessage({ type: "error", text: `"${entry.title}": ${result.message}` });
       return;
     }
-    setMessage({ type: "success", text: `“${entry.title}” was ${status === "published" ? "published" : "returned to its contributor"}.` });
+    setMessage({ type: "success", text: status === "published" ? t("review.entryPublished", { title: entry.title }) : t("review.entryReturned", { title: entry.title }) });
     setLeaving((prev) => ({ ...prev, [entry.id]: true }));
     setTimeout(() => setEntries((prev) => prev.filter((e) => e.id !== entry.id)), 250);
   }
@@ -42,20 +44,22 @@ export default function ReviewQueue({ initialEntries, loadError }) {
     <>
       {loadError && (
         <p role="alert" className="notice notice-error queue-note">
-          យើងមិនអាចផ្ទុកការពិនិត្យរង់ចាំបានទេ។ សូមផ្ទុកទំព័រឡើងវិញដើម្បីព្យាយាមម្តងទៀត។
+          {t("review.loadError")}
         </p>
       )}
-      <div className="queue-banner">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M6 3h12M6 21h12M7 3c0 5 5 5 5 9s-5 4-5 9M17 3c0 5-5 5-5 9s5 4 5 9" />
-        </svg>
-        <div>
-          <strong>
-            {entries.length} {entries.length === 1 ? "ធាតុ" : "ធាតុ"} កំពុងរង់ចាំការពិនិត្យ
-          </strong>
-          <span>ការដាក់ស្នើចាស់ៗលេចឡើងជាមុន។</span>
+      {entries.length > 0 && (
+        <div className="queue-banner">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M6 3h12M6 21h12M7 3c0 5 5 5 5 9s-5 4-5 9M17 3c0 5-5 5-5 9s5 4 5 9" />
+          </svg>
+          <div>
+            <strong>
+              {t("review.itemsWaiting", { count: entries.length })}
+            </strong>
+            <span>{t("review.oldestFirst")}</span>
+          </div>
         </div>
-      </div>
+      )}
       <div aria-live="polite">
         {message && (
           <p role={message.type === "error" ? "alert" : "status"} className={`notice notice-${message.type} queue-note`}>
@@ -64,8 +68,8 @@ export default function ReviewQueue({ initialEntries, loadError }) {
         )}
       </div>
       {entries.length === 0 && !loadError ? (
-        <EmptyState title="ជួរមានភាពទទេ">
-          ការចូលរួមចំណែកទាំងអស់ត្រូវបានពិនិត្យ។ ការដាក់ស្នើថ្មីៗនឹងលេចឡើងនៅទីនេះនៅពេលពួកគេមកដល់។
+        <EmptyState title={t("review.emptyQueue")}>
+          {t("review.emptyQueueDesc")}
         </EmptyState>
       ) : (
         <div className="dash-list">

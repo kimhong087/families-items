@@ -77,7 +77,7 @@ export default function DeleteEntryButton({ entryId }) {
         onClick={handleDelete}
         disabled={deleting}
       >
-        {deleting ? "កំពុងលុប..." : t("common.confirm")}
+        {deleting ? t("common.deleting") : t("common.confirm")}
       </button>
       <button
         type="button"
